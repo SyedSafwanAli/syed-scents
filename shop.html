@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syed Scents</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Font Family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Offer Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="text-center top-bar-text">
+        ✨ Pakistan's Top Scented Candles, Room Sprays & Diffusers for Luxurious Home Fragrance ✨
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="main-navbar navbar navbar-expand-lg sticky-top">
+    <div class="container py-1">
+
+      <!-- Left Side -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Search Icon (Mobile) -->
+        <a href="#" class="icon-btn d-lg-none" id="mobileSearchBtn">
+          <i class="bi bi-search"></i>
+        </a>
+
+        <!-- Currency (Desktop) -->
+        <div class="currency-selector d-none d-lg-flex align-items-center gap-2">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Flag_of_Pakistan.svg" alt="PKR" width="18">
+          <span>PKR</span>
+        </div>
+      </div>
+
+      <!-- Logo / Brand (Center on mobile, center-left on desktop) -->
+      <a class="navbar-brand position-absolute start-50 translate-middle-x" href="index.html" style="left: 50%;">
+        Syed Scents
+      </a>
+
+      <!-- Right Side -->
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <!-- Search (Desktop) -->
+        <div class="search-container d-none d-lg-block">
+          <input type="text" placeholder="Search products..." id="desktopSearchInput">
+          <i class="bi bi-search search-icon"></i>
+          <div class="search-dropdown" id="desktopSearchDropdown">
+            <!-- Search results will appear here -->
+          </div>
+        </div>
+
+        <!-- User Icon -->
+        <a href="#" class="icon-btn">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="#" class="icon-btn" id="cartBtn">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Menu Links (Desktop) -->
+  <div class="menu-bar d-none d-lg-block">
+    <div class="container">
+      <ul class="nav justify-content-center">
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?category=candles">Scented Candles</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?category=scenticks">Scenticks</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?category=sprays">Room & Linen Mists</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?category=diffusers">Diffusers</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html?category=new">New & Trending</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Offcanvas Mobile Menu -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav>
+        <a href="shop.html" class="text-decoration-none">Shop</a>
+        <a href="shop.html?category=candles" class="text-decoration-none">Scented Candles</a>
+        <a href="shop.html?category=scenticks" class="text-decoration-none">Scenticks</a>
+        <a href="shop.html?category=sprays" class="text-decoration-none">Room & Linen Mists</a>
+        <a href="shop.html?category=diffusers" class="text-decoration-none">Diffusers</a>
+        <a href="shop.html?category=new" class="text-decoration-none">New & Trending</a>
+      </nav>
+
+      <!-- Currency (Mobile) -->
+      <div class="mt-4 pt-4" style="border-top: 1px solid #f0f0f0;">
+        <h6 class="fw-semibold mb-3" style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #666;">Currency</h6>
+        <div class="currency-selector d-inline-flex align-items-center gap-2">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Flag_of_Pakistan.svg" width="18">
+          <span>PKR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-modal-content">
+      <div class="search-modal-header">
+        <h5>Search Products</h5>
+        <button class="close-search" id="closeSearch" type="button">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+      <div class="position-relative">
+        <input type="text" class="mobile-search-input" placeholder="What are you looking for?" id="mobileSearchInput">
+        <i class="bi bi-search position-absolute" style="right: 20px; top: 50%; transform: translateY(-50%); color: #999; pointer-events: none;"></i>
+      </div>
+      <div class="mobile-search-dropdown" id="mobileSearchDropdown">
+        <!-- Mobile search results will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h5>
+        Shopping Cart
+        <span class="cart-count" id="cartItemCount">0</span>
+      </h5>
+      <button class="close-cart" id="closeCart">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+    
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="bi bi-bag-x"></i>
+        <h6>Your cart is empty</h6>
+        <p>Add some products to get started!</p>
+        <a href="#" class="btn" onclick="closeCart(); return false;">Continue Shopping</a>
+      </div>
+      
+      <div id="cartItems" style="display: none;">
+        <!-- Cart items will be rendered here -->
+      </div>
+    </div>
+    
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-subtotal">
+        <span class="cart-subtotal-label">Subtotal:</span>
+        <span class="cart-subtotal-amount" id="cartSubtotal">Rs 0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="container my-5">
+    <!-- Filter Bar -->
+    <div class="filter-bar mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h4 class="mb-0">Our Products</h4>
+          <p class="text-muted small mb-0" id="productCount">Showing 12 products</p>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex gap-2 justify-content-md-end mt-3 mt-md-0">
+            <select class="form-select form-select-sm filter-select" id="categoryFilter">
+              <option value="">All Categories</option>
+              <option value="candles">Scented Candles</option>
+              <option value="sprays">Room Sprays</option>
+              <option value="diffusers">Diffusers</option>
+              <option value="scenticks">Scenticks</option>
+            </select>
+            <select class="form-select form-select-sm filter-select" id="sortFilter">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="product-card-container" id="productsGrid">
+      <!-- Products will be loaded here -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container" id="paginationContainer" style="display: none;">
+      <!-- Pagination will be rendered here -->
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="text-center py-5 d-none" id="loadingSpinner">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2 text-muted">Loading products...</p>
+    </div>
+
+    <!-- No Results -->
+    <div class="text-center py-5 d-none" id="noResults">
+      <i class="bi bi-search fs-1 text-muted"></i>
+      <h5 class="mt-3">No products found</h5>
+      <p class="text-muted">Try adjusting your search or filters</p>
+    </div>
+  </div>
+
+
+
+  <!-- Footer -->   <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h2>Syed Scents</h2>
+                    <p>Hand-poured scented candles crafted with love & light. Each candle tells a story, bringing warmth and elegance into your space.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#scented-jars">Scented Candle Jars</a></li>
+                        <li><a href="#tea-lights">Tea Lights</a></li>
+                        <li><a href="#custom">Custom Candles</a></li>
+                        <li><a href="#gifts">Gift Packs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <ul>
+                        <li><a href="#shipping">Shipping & Delivery</a></li>
+                        <li><a href="#returns">Returns & Refunds</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    2025 © Syed Scents. All rights reserved
+                </div>
+                <div class="social-icons">
+                    <a href="#facebook" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                        </svg>
+                    </a>
+                    <a href="#instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <SCript src="script.js"></SCript>
+
+</body>
+</html>

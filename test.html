@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Slider - 21k Lovely Homes</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      padding: 20px 0;
+    }
+
+    .video-slider-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .video-slider-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .video-slider-container {
+      width: 98%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .video-slider-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.5s ease;
+      align-items: center;
+    }
+
+    .video-card {
+      flex: 0 0 280px;
+      height: 460px;
+      background: #000;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .mute-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .mute-btn:hover {
+      background: white;
+      transform: scale(1.1);
+    }
+
+    /* 🔹 Updated arrow button class */
+    .nav-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 10;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .nav-arrow-btn.prev {
+      left: 0;
+    }
+
+    .nav-arrow-btn.next {
+      right: 0;
+    }
+
+    @media (max-width: 768px) {
+      .video-card {
+        flex: 0 0 240px;
+        height: 400px;
+      }
+
+      .nav-arrow-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-slider-header">
+    <h1>21k Lovely Homes</h1>
+  </div>
+
+  <div class="video-slider-container">
+    <!-- 🔹 Updated button class -->
+    <button class="nav-arrow-btn prev" onclick="slide(-1)">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <div class="video-slider-track" id="videoSliderTrack"></div>
+
+    <!-- 🔹 Updated button class -->
+    <button class="nav-arrow-btn next" onclick="slide(1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    const videos = [
+      "https://cdn.shopify.com/videos/c/o/v/8dff49fde55e42559fc545f738155a62.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/0fabe23d86de4cc2bea2e117c69fc6b1.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/de94ac9236c84b99ad056c3bc95fcea4.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/e1196e41ee784ab0b55a5b8092cf68ca.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/320c9d15af264ddcbc509a3b990e0ff1.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/8dff49fde55e42559fc545f738155a62.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/0fabe23d86de4cc2bea2e117c69fc6b1.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/de94ac9236c84b99ad056c3bc95fcea4.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/e1196e41ee784ab0b55a5b8092cf68ca.mp4",
+      "https://cdn.shopify.com/videos/c/o/v/320c9d15af264ddcbc509a3b990e0ff1.mp4"
+    ];
+
+    const track = document.getElementById("videoSliderTrack");
+    let index = 0;
+
+    // Create video cards
+    videos.forEach((src) => {
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.innerHTML = `
+        <video src="${src}" muted autoplay playsinline></video>
+        <button class="mute-btn"><i class="fas fa-volume-mute"></i></button>
+      `;
+      track.appendChild(card);
+    });
+
+    function getCardWidth() {
+      return document.querySelector(".video-card").offsetWidth + 16; // gap
+    }
+
+    function slide(direction) {
+      const containerWidth = document.querySelector(".video-slider-container").offsetWidth;
+      const cardWidth = getCardWidth();
+      const totalCards = videos.length;
+      const cardsPerView = Math.floor(containerWidth / cardWidth);
+      const maxIndex = totalCards - cardsPerView;
+
+      index += direction;
+      if (index < 0) index = 0;
+      if (index > maxIndex) index = maxIndex;
+
+      centerSlider();
+    }
+
+    function centerSlider() {
+      const containerWidth = document.querySelector(".video-slider-container").offsetWidth;
+      const cardWidth = getCardWidth();
+      const totalCards = videos.length;
+      const visibleCards = Math.floor(containerWidth / cardWidth);
+
+      let translateX;
+
+      if (window.innerWidth <= 768) {
+        // ✅ Mobile view — center slides
+        const offsetX = (containerWidth - cardWidth * visibleCards) / 2;
+        translateX = -(index * cardWidth) + offsetX;
+      } else {
+        // 💻 Desktop view — align to left (no gap)
+        translateX = -(index * cardWidth);
+      }
+
+      track.style.transform = `translateX(${translateX}px)`;
+    }
+
+    window.addEventListener("resize", centerSlider);
+    window.addEventListener("load", centerSlider);
+
+    // Mute / unmute toggle
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".mute-btn")) {
+        const btn = e.target.closest(".mute-btn");
+        const video = btn.parentElement.querySelector("video");
+        video.muted = !video.muted;
+        btn.innerHTML = video.muted
+          ? '<i class="fas fa-volume-mute"></i>'
+          : '<i class="fas fa-volume-up"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
